@@ -2,7 +2,7 @@
 
 A quiz game that grades your answers until you're ready to sit AZ-900. There are no lectures: **learn on Microsoft Learn** (so your profile earns XP), then come here to drill, get feedback and track readiness.
 
-**To play:** open [`course/index.html`](course/index.html) in a browser (double-click it). It works offline.
+**To play:** open [`web/index.html`](web/index.html) in a browser (double-click it). It works offline.
 
 ## Modes
 | Mode | What it does |
@@ -50,5 +50,5 @@ Progress is saved in your browser (key `az900-arena-v1`). Use **Profile → Back
 
 ## Re-fetching resources on a fresh clone
 ```bash
-git clone https://github.com/MicrosoftLearning/AZ-900-Microsoft-Azure-Fundamentals resources/AZ-900-Microsoft-Azure-Fundamentals
+git clone https://github.com/khuselaworks/AZ-900_deployment
 ```
