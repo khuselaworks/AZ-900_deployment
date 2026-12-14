@@ -2,7 +2,7 @@
 
 A quiz game that grades your answers until you're ready to sit AZ-900. There are no lectures: **learn on Microsoft Learn** (so your profile earns XP), then come here to drill, get feedback and track readiness.
 
-**To play:** open [`course/index.html`](course/index.html) in a browser (double-click it). It works offline.
+**To play:** open [`web/index.html`](web/index.html) in a browser (double-click it). It works offline.
 
 ## Modes
 | Mode | What it does |
