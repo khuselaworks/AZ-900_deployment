@@ -50,5 +50,5 @@ Progress is saved in your browser (key `az900-arena-v1`). Use **Profile → Back
 
 ## Re-fetching resources on a fresh clone
 ```bash
-git clone https://github.com/MicrosoftLearning/AZ-900-Microsoft-Azure-Fundamentals resources/AZ-900-Microsoft-Azure-Fundamentals
+git clone https://github.com/khuselaworks/AZ-900_deployment
 ```
