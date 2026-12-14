@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AZ-900 Arena</title>
+<style>
+:root{
+  --bg:#f4f6f9;--panel:#ffffff;--panel-2:#eef1f5;--ink:#1a1f27;--ink-2:#454c57;--ink-3:#737b87;--line:#dfe3ea;
+  --accent:#0b63c5;--accent-ink:#ffffff;--accent-soft:#e1edfb;
+  --ok:#1c7c48;--ok-soft:#e0f3e8;--bad:#b83a32;--bad-soft:#f9e4e2;--warn:#8f6200;--warn-soft:#fbf0d6;--gold:#b07d00;--gold-soft:#fbf1d4;
+  --dA:#2f6db3;--dA-bg:#e6effa;--dB:#2c8a57;--dB-bg:#e3f3ea;--dC:#8a4fc0;--dC-bg:#f0e8fa;
+  --lv0:#a3a9b3;--lv1:#d0811c;--lv2:#c4a21a;--lv3:#3a9a5e;--lv4:#0b63c5;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151a;--panel:#1b1f26;--panel-2:#232831;--ink:#e7e9ec;--ink-2:#bcc1c9;--ink-3:#8a919c;--line:#2f353f;
+  --accent:#5aa7ff;--accent-ink:#071a2e;--accent-soft:#16283d;
+  --ok:#5ccf8d;--ok-soft:#163023;--bad:#f08178;--bad-soft:#3a1f1d;--warn:#e6b450;--warn-soft:#382d14;--gold:#f0c24f;--gold-soft:#3a3016;
+  --dA:#7fb2f0;--dA-bg:#1b2a3d;--dB:#72d29d;--dB-bg:#182f20;--dC:#c09cf2;--dC-bg:#2a2240;
+  --lv0:#6b717b;--lv1:#e39a45;--lv2:#d9bd45;--lv3:#5ccf8d;--lv4:#5aa7ff;--shadow:none;}}
+:root[data-theme="dark"]{
+  --bg:#12151a;--panel:#1b1f26;--panel-2:#232831;--ink:#e7e9ec;--ink-2:#bcc1c9;--ink-3:#8a919c;--line:#2f353f;
+  --accent:#5aa7ff;--accent-ink:#071a2e;--accent-soft:#16283d;
+  --ok:#5ccf8d;--ok-soft:#163023;--bad:#f08178;--bad-soft:#3a1f1d;--warn:#e6b450;--warn-soft:#382d14;--gold:#f0c24f;--gold-soft:#3a3016;
+  --dA:#7fb2f0;--dA-bg:#1b2a3d;--dB:#72d29d;--dB-bg:#182f20;--dC:#c09cf2;--dC-bg:#2a2240;
+  --lv0:#6b717b;--lv1:#e39a45;--lv2:#d9bd45;--lv3:#5ccf8d;--lv4:#5aa7ff;--shadow:none;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+code{background:var(--panel-2);padding:.05em .35em;border-radius:5px;font:0.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* top bar */
+header.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.topin{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:9px;align-items:center;text-decoration:none;color:var(--ink);font-weight:750}
+.brand .logo{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:12px;font-weight:800}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap}
+nav.tabs a{font-size:14px;text-decoration:none;color:var(--ink-2);padding:6px 11px;border-radius:99px}
+nav.tabs a:hover{background:var(--panel-2)}
+nav.tabs a.act{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.grow{flex:1}
+.pill{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:99px;background:var(--panel-2);font-size:13px;font-weight:650;white-space:nowrap}
+.pill.gold{background:var(--gold-soft);color:var(--gold)}
+.pill.fire{background:var(--warn-soft);color:var(--warn)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 90px}
+h1{font-size:28px;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:20px;margin:1.6em 0 .5em}
+h3{font-size:16px;margin:0 0 .3em}
+.muted{color:var(--ink-3)}
+.small{font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{appearance:none;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;border-radius:10px;font:inherit;font-size:15px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:hover{border-color:var(--ink-3)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.big{padding:14px 22px;font-size:17px;border-radius:12px}
+.btn.sm{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn.ghost{background:transparent}
+/* HQ */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-bottom:14px}
+.lvl{display:flex;gap:14px;align-items:center}
+.lvbadge{width:62px;height:62px;border-radius:16px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:24px;font-weight:850;flex:none}
+.xpbar,.bar{height:8px;background:var(--panel-2);border-radius:99px;overflow:hidden}
+.xpbar>span{display:block;height:100%;background:var(--gold);border-radius:99px}
+.bar>span{display:block;height:100%;background:var(--accent);border-radius:99px}
+.bar.ok>span{background:var(--ok)}.bar.bad>span{background:var(--bad)}.bar.mid>span{background:var(--warn)}
+.gauge{position:relative;height:14px;background:var(--panel-2);border-radius:99px;margin:10px 0 22px}
+.gauge>span{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--accent)}
+.gauge i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink-3)}
+.gauge i b{position:absolute;top:20px;font-size:11px;font-style:normal;color:var(--ink-3);font-weight:600;white-space:nowrap}
+.gauge i.l b{right:4px}.gauge i.r b{left:4px}
+.bignum{font-size:40px;font-weight:850;line-height:1;font-variant-numeric:tabular-nums}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.mode{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);cursor:pointer;transition:transform .08s}
+.mode:hover{transform:translateY(-2px);border-color:var(--accent)}
+.mode .ic{font-size:22px}
+.mode p{margin:0;color:var(--ink-2);font-size:14px}
+.mode .meta{margin-top:auto;font-size:13px;color:var(--ink-3);font-weight:600}
+.check{display:flex;gap:9px;align-items:flex-start;margin:6px 0;font-size:14.5px}
+.check i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);margin-top:2px}
+.check.ok i{background:var(--ok);border-color:var(--ok)}
+.ring text{fill:var(--ink)}
+/* chips */
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.chip.dA{background:var(--dA-bg);color:var(--dA)}.chip.dB{background:var(--dB-bg);color:var(--dB)}.chip.dC{background:var(--dC-bg);color:var(--dC)}
+.lvchip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.lvchip::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+/* map */
+.dom{margin:18px 0}
+.domh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.grp{margin:12px 0 4px;font-size:13px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.obj{display:grid;grid-template-columns:1fr 110px 120px auto;gap:12px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line)}
+.obj:last-child{border-bottom:none}
+.obj .nm{font-weight:600;font-size:14.5px}
+.pips{display:flex;gap:3px}
+.pips span{width:16px;height:6px;border-radius:3px;background:var(--panel-2)}
+.pips span.on{background:var(--c)}
+/* play */
+.pbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.prog{height:6px;background:var(--panel-2);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.prog>span{display:block;height:100%;background:var(--accent);transition:width .25s}
+.hearts{font-size:18px;letter-spacing:2px;color:var(--bad)}
+.qcard{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}
+.qcard.is-ok{border-color:var(--ok)}.qcard.is-part{border-color:var(--warn)}.qcard.is-bad{border-color:var(--bad)}
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin-bottom:10px}
+.qmeta .qk{margin-left:auto;color:var(--accent);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.qt{font-size:17px;font-weight:600;margin-bottom:14px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;margin:8px 0;cursor:pointer;background:var(--panel)}
+.opt:hover{border-color:var(--ink-3)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .key{flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:750;color:var(--ink-3)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt:has(input:checked) .key{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt.right{border-color:var(--ok)!important;background:var(--ok-soft)!important}
+.opt.wrong{border-color:var(--bad)!important;background:var(--bad-soft)!important}
+.opt.right .key{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong .key{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:has(input:disabled){cursor:default}
+table.yn{width:100%;border-collapse:collapse;font-size:15px}
+table.yn th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);text-align:left;padding:6px 8px}
+table.yn th:nth-child(n+2),table.yn td:nth-child(n+2){text-align:center;width:64px}
+table.yn td{padding:10px 8px;border-top:1px solid var(--line)}
+table.yn input{width:20px;height:20px;accent-color:var(--accent);cursor:pointer}
+table.yn tr.right td:first-child{box-shadow:inset 4px 0 var(--ok)}
+table.yn tr.wrong td:first-child{box-shadow:inset 4px 0 var(--bad)}
+.ans{display:block;font-size:12.5px;font-weight:700;margin-top:3px}
+tr.right .ans,.mrow.right .ans{color:var(--ok)}tr.wrong .ans,.mrow.wrong .ans{color:var(--bad)}
+.mrow{display:grid;grid-template-columns:1fr 240px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.mrow select{font:inherit;font-size:14.5px;padding:8px 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.mrow.right select{border-color:var(--ok)}.mrow.wrong select{border-color:var(--bad)}
+.fb{margin-top:14px;border-radius:14px;padding:16px 18px;border:1.5px solid}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)}.fb.part{background:var(--warn-soft);border-color:var(--warn)}.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb .vd{font-size:20px;font-weight:850}
+.fb.ok .vd{color:var(--ok)}.fb.part .vd{color:var(--warn)}.fb.bad .vd{color:var(--bad)}
+.fb .why{margin:8px 0}
+.keyidea{background:var(--panel);border-radius:10px;padding:10px 13px;margin-top:10px;font-size:14.5px}
+.keyidea b.t{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.lvup{font-size:13.5px;font-weight:700;color:var(--ok)}
+.lvdn{font-size:13.5px;font-weight:700;color:var(--bad)}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.kbd{font-size:12px;color:var(--ink-3)}
+/* lightning */
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lbtn{text-align:left;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.lbtn:hover{border-color:var(--accent)}
+.flash-ok{animation:fo .35s}.flash-bad{animation:fbd .35s}
+@keyframes fo{0%{box-shadow:0 0 0 4px var(--ok)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes fbd{0%{box-shadow:0 0 0 4px var(--bad)}100%{box-shadow:0 0 0 0 transparent}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px;padding:3px 10px;border-radius:8px;background:var(--panel-2)}
+.timer.low{background:var(--bad-soft);color:var(--bad)}
+/* summary */
+.sumhead{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.rv{margin:12px 0}
+details.rvd{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+details.rvd summary{cursor:pointer;font-weight:600}
+/* exam sim */
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin:12px 0}
+.egrid button{padding:7px 0;border-radius:8px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;position:relative}
+.egrid button.an{background:var(--accent-soft);border-color:var(--accent)}
+.egrid button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.egrid button.fl::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.flag.on{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.badge{padding:12px;border-radius:12px;border:1.5px dashed var(--line);opacity:.55}
+.badge.got{border-style:solid;border-color:var(--gold);background:var(--gold-soft);opacity:1}
+.badge b{display:block;font-size:14px}
+.badge span{font-size:12.5px;color:var(--ink-2)}
+.toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:60}
+.toast{background:var(--ink);color:var(--bg);padding:10px 15px;border-radius:11px;font-size:14px;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.25);animation:tin .25s}
+@keyframes tin{from{transform:translateY(10px);opacity:0}}
+.brief li{margin:.3em 0}
+table.t{border-collapse:collapse;width:100%;font-size:14.5px}
+table.t td,table.t th{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{color:var(--ink-3);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.simbar{position:sticky;top:57px;background:var(--bg);padding:8px 0;z-index:5}
+@media (max-width:760px){
+  header.top{position:static}
+  .simbar{top:0}
+  .hero,.grid2,.grid3,.modes{grid-template-columns:1fr}
+  .obj{grid-template-columns:1fr auto;}
+  .obj .pips,.obj .acc{display:none}
+  .mrow{grid-template-columns:1fr}
+  .lgrid{grid-template-columns:1fr}
+  .qcard{padding:16px}
+}
+</style>
+<script>window.AZ={domains:[],groups:[],objectives:[],questions:[],
+  add(o,list){list.forEach(q=>{q.o=o;this.questions.push(q);});}};</script>
+<!-- Content: objective map first, then question banks -->
+<script src="content/objectives.js"></script>
+<script src="content/q-cloud-concepts.js"></script>
+<script src="content/q-architecture-compute.js"></script>
+<script src="content/q-storage-identity.js"></script>
+<script src="content/q-management-governance.js"></script>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <a class="brand" href="#hq"><span class="logo">900</span><span>AZ-900 Arena</span></a>
+  <nav class="tabs" id="tabs"></nav>
+  <span class="grow"></span>
+  <span class="pill fire" id="pStreak" title="Study streak (days with 10+ answers)"></span>
+  <span class="pill gold" id="pXP" title="Level and XP"></span>
+</div></header>
+<main id="main"></main>
+<div class="toasts" id="toasts"></div>
+<script>
+(function(){
+'use strict';
+const A=window.AZ,$=(s,e=document)=>e.querySelector(s),main=$('#main');
+/* ================= index content ================= */
+const D={},G={},O={},Q={},cnt={};
+A.domains.forEach(d=>D[d.id]=d);
+A.groups.forEach(g=>G[g.id]=g);
+A.objectives.forEach(o=>{O[o.id]=o;o.d=G[o.g].d;o.qs=[];});
+A.questions.forEach(q=>{
+  if(!O[q.o]){console.warn('Unknown objective',q.o);return;}
+  cnt[q.o]=(cnt[q.o]||0)+1;q.id=q.o+'-'+cnt[q.o];
+  q.t=q.s?'yn':q.i?'match':(Array.isArray(q.a)&&q.a.length>1?'multi':'single');
+  if((q.t==='single'||q.t==='multi')&&!Array.isArray(q.a))q.a=[q.a];
+  Q[q.id]=q;O[q.o].qs.push(q);
+});
+A.objectives.forEach(o=>{if(!o.qs.length)console.warn('No questions for',o.id);});
+const domObjs=id=>A.objectives.filter(o=>o.d===id);
+const W=d=>(d.weight[0]+d.weight[1])/2;
+/* ================= state ================= */
+const KEY='az900-arena-v1';
+const def=()=>({xp:0,qs:{},ob:{},days:{},combo:0,bestCombo:0,badges:{},sims:[],simRun:null,simLast:null,lightBest:0,bosses:{},missions:0,perfect:0,goal:25,theme:null,tc:0,ta:0});
+let S=def();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(def(),JSON.parse(r));}catch(e){}
+let warned=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){if(!warned){warned=true;toast('Your browser is blocking saving. Use Profile → Back up to keep progress.');}}}
+const today=()=>new Date().toLocaleDateString('en-CA');
+const dayKey=t=>new Date(t).toLocaleDateString('en-CA');
+function applyTheme(){if(S.theme)document.documentElement.setAttribute('data-theme',S.theme);else document.documentElement.removeAttribute('data-theme');}
+applyTheme();
+/* ================= utils ================= */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const WORDS={2:'TWO',3:'THREE',4:'FOUR'};
+const fmtT=s=>{s=Math.max(0,Math.round(s));const m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;$('#toasts').appendChild(e);setTimeout(()=>e.remove(),3800);}
+function go(h){if(location.hash===h)route();else location.hash=h;}
+const learnPath=o=>D[O[o].d].path;
+const learnSearch=o=>'https://learn.microsoft.com/en-us/search/?terms='+encodeURIComponent(O[o].name+' Azure');
+/* ================= progress model ================= */
+const LV=['New','Learning','Familiar','Proficient','Mastered'];
+const LVC=['var(--lv0)','var(--lv1)','var(--lv2)','var(--lv3)','var(--lv4)'];
+function objStat(id){
+  const a=S.ob[id]||[],n=a.length,sum=a.reduce((s,r)=>s+r.k,0),p=n?(sum+1)/(n+2):0,days=new Set(a.map(r=>dayKey(r.t))).size;
+  let lv=0;if(n){lv=1;if(p>=.6)lv=2;if(p>=.75&&n>=3)lv=3;if(p>=.85&&n>=5&&days>=2)lv=4;}
+  return {n,p,acc:n?sum/n:0,lv,est:n?p:0.25,days};
+}
+function readiness(){
+  const r={};let tot=0,ws=0;
+  A.domains.forEach(d=>{const os=domObjs(d.id);r[d.id]=os.reduce((s,o)=>s+objStat(o.id).est,0)/os.length;tot+=W(d)*r[d.id];ws+=W(d);});
+  r.score=Math.round(tot/ws*1000);return r;
+}
+const bestSim=()=>S.sims.length?Math.max(...S.sims.map(s=>s.score)):0;
+function readyChecks(){
+  const r=readiness(),seen=A.objectives.filter(o=>objStat(o.id).n>0).length;
+  return [
+    {ok:seen===A.objectives.length,t:`Attempt every objective (${seen}/${A.objectives.length})`},
+    {ok:A.domains.every(d=>r[d.id]>=.75),t:'Every skill area at 75% or higher'},
+    {ok:r.score>=800,t:`Predicted score 800+ (now ${r.score})`},
+    {ok:bestSim()>=800,t:`Exam simulator 800+ (best ${bestSim()||'—'})`}
+  ];
+}
+function streak(){
+  let n=0;const d=new Date();
+  if((S.days[today()]||0)<10)d.setDate(d.getDate()-1);
+  for(;;){const k=d.toLocaleDateString('en-CA');if((S.days[k]||0)>=10){n++;d.setDate(d.getDate()-1);}else break;}
+  return n;
+}
+/* XP + levels */
+const TITLES=['Cloud Curious','Portal Wanderer','Resource Wrangler','Subscription Scout','Region Ranger','Zone Defender','Network Navigator','Identity Sentinel','Governance Guardian','Cloud Architect','Azure Ace'];
+const need=L=>75*L*(L-1);
+function lvl(){let L=1;while(S.xp>=need(L+1))L++;return {L,title:TITLES[Math.min(L,TITLES.length)-1],cur:S.xp-need(L),span:need(L+1)-need(L)};}
+function addXP(n){const b=lvl().L;S.xp+=n;const a=lvl();if(a.L>b)toast(`⬆ Level ${a.L}: ${a.title}`);}
+function record(q,credit,mode){
+  const now=Date.now(),ok=credit>=.999;
+  const st=S.qs[q.id]||(S.qs[q.id]={n:0,c:0,last:0,open:false});
+  st.n++;if(ok)st.c++;st.last=now;st.open=!ok;
+  const arr=S.ob[q.o]||(S.ob[q.o]=[]);arr.push({k:Math.round(credit*100)/100,t:now});if(arr.length>10)arr.shift();
+  const td=today();S.days[td]=(S.days[td]||0)+1;S.ta++;if(ok)S.tc++;
+  let xp;
+  if(mode==='sim')xp=Math.round(credit*5);
+  else{if(ok){S.combo++;S.bestCombo=Math.max(S.bestCombo,S.combo);}else S.combo=0;xp=Math.round(credit*10)+(ok&&S.combo>=3?Math.min(S.combo,10):0);}
+  addXP(xp);save();return {ok,xp};
+}
+/* badges */
+const domLv=id=>domObjs(id).every(o=>objStat(o.id).lv>=3);
+const BADGES=[
+  ['first','First answer','Answer your first question',()=>S.ta>=1],
+  ['mission','Mission complete','Finish a daily mission',()=>S.missions>=1],
+  ['perfect','Flawless','10/10 in a daily mission',()=>S.perfect>=1],
+  ['combo10','On fire','10 correct in a row',()=>S.bestCombo>=10],
+  ['combo25','Unstoppable','25 correct in a row',()=>S.bestCombo>=25],
+  ['century','Century','100 correct answers',()=>S.tc>=100],
+  ['grinder','Grinder','500 questions answered',()=>S.ta>=500],
+  ['explorer','Explorer','Attempt every exam objective',()=>A.objectives.every(o=>objStat(o.id).n>0)],
+  ['streak3','Habit forming','3-day streak',()=>streak()>=3],
+  ['streak7','Week warrior','7-day streak',()=>streak()>=7],
+  ['light15','Lightning reflexes','15+ correct in one lightning round',()=>S.lightBest>=15],
+  ['bossA','Colossus slain','Defeat the cloud concepts boss',()=>!!S.bosses.A],
+  ['bossB','Titan toppled','Defeat the architecture & services boss',()=>!!S.bosses.B],
+  ['bossC','Golem broken','Defeat the management & governance boss',()=>!!S.bosses.C],
+  ['masterA','Cloud concepts pro','Every cloud concepts objective Proficient+',()=>domLv('A')],
+  ['masterB','Architecture pro','Every architecture & services objective Proficient+',()=>domLv('B')],
+  ['masterC','Governance pro','Every management & governance objective Proficient+',()=>domLv('C')],
+  ['sim700','Passed the simulator','Score 700+ in the exam simulator',()=>bestSim()>=700],
+  ['sim850','Top marks','Score 850+ in the exam simulator',()=>bestSim()>=850],
+  ['ready','Exam-ready','Meet every readiness check',()=>readyChecks().every(c=>c.ok)]
+];
+function checkBadges(){BADGES.forEach(([id,n,,t])=>{if(!S.badges[id]&&t()){S.badges[id]=Date.now();toast('🏅 Badge unlocked: '+n);}});save();}
+/* ================= question selection ================= */
+function bestQ(o,used){
+  const now=Date.now();let best=null,bs=-1;
+  o.qs.forEach(q=>{if(used.has(q.id))return;const st=S.qs[q.id];let sc;
+    if(!st)sc=2;else if(st.open)sc=(now-st.last>5*60e3)?3:.2;else sc=(now-st.last>20*36e5)?1:.3;
+    sc+=Math.random()*.6;if(sc>bs){bs=sc;best=q;}});
+  return best;
+}
+function wpick(items,ws){const t=ws.reduce((a,b)=>a+b,0);let r=Math.random()*t;for(let i=0;i<items.length;i++){r-=ws[i];if(r<=0)return items[i];}return items[items.length-1];}
+function pickMission(n=10){
+  const objs=A.objectives.filter(o=>o.qs.length);
+  const ws=objs.map(o=>{const s=objStat(o.id);return W(D[o.d])/domObjs(o.d).length*(s.n?Math.max(.08,1.15-s.p):1.1);});
+  const R=[],used=new Set(),per={};let g=0;
+  while(R.length<n&&g++<800){const o=wpick(objs,ws);if((per[o.id]||0)>=2)continue;const q=bestQ(o,used);if(!q)continue;used.add(q.id);per[o.id]=(per[o.id]||0)+1;R.push(q);}
+  return R;
+}
+function pickFrom(objIds,n=10){
+  const objs=shuffle(objIds.map(id=>O[id]).filter(o=>o.qs.length));const R=[],used=new Set();let i=0,g=0;
+  while(R.length<n&&g++<500){const o=objs[i++%objs.length];const q=bestQ(o,used);if(q){used.add(q.id);R.push(q);}else if(objs.every(x=>x.qs.every(q=>used.has(q.id))))break;}
+  return R;
+}
+/* ================= question widget ================= */
+function hint(q){return q.t==='single'?'Select one':q.t==='multi'?'Select '+WORDS[q.a.length]:q.t==='yn'?'Yes or No for each':'Match each item';}
+function mountQ(el,q,o={}){
+  const uid='q'+Math.random().toString(36).slice(2,8),ob=O[q.o];
+  let h=`<div class="qmeta"><span class="chip d${ob.d}">${D[ob.d].short}</span><span class="muted">${ob.name}</span><span class="qk">${hint(q)}</span></div><div class="qt">${q.q}</div>`;
+  if(q.t==='single'||q.t==='multi'){
+    const order=o.order||shuffle(q.ch.map((_,k)=>k)),m=q.t==='multi';
+    h+=`<div class="opts">${order.map((k,j)=>`<label class="opt" data-k="${k}"><input type="${m?'checkbox':'radio'}" name="${uid}" value="${k}" ${o.resp&&o.resp.includes(k)?'checked':''}><span class="key">${j+1}</span><span class="ox">${q.ch[k]}</span></label>`).join('')}</div>`;
+  }else if(q.t==='yn'){
+    const rows=o.order||shuffle(q.s.map((_,j)=>j));
+    h+=`<table class="yn"><thead><tr><th>Statement</th><th>Yes</th><th>No</th></tr></thead><tbody>${rows.map(j=>`<tr data-j="${j}"><td>${q.s[j]}<span class="ans"></span></td><td><input type="radio" name="${uid}-${j}" value="1" aria-label="Yes" ${o.resp&&o.resp[j]===true?'checked':''}></td><td><input type="radio" name="${uid}-${j}" value="0" aria-label="No" ${o.resp&&o.resp[j]===false?'checked':''}></td></tr>`).join('')}</tbody></table>`;
+  }else{
+    const rows=o.order||shuffle(q.i.map((_,j)=>j));
+    h+=`<div class="match">${rows.map(j=>`<div class="mrow" data-j="${j}"><span>${q.i[j]}<span class="ans"></span></span><select aria-label="Match for: ${q.i[j].replace(/"/g,'')}"><option value="">Choose…</option>${q.cat.map((c,k)=>`<option value="${k}" ${o.resp&&o.resp[j]===k?'selected':''}>${c}</option>`).join('')}</select></div>`).join('')}</div>`;
+  }
+  el.innerHTML=h;
+  const get=()=>{
+    if(q.t==='single'||q.t==='multi')return [...el.querySelectorAll('.opts input:checked')].map(x=>+x.value);
+    if(q.t==='yn')return q.s.map((_,j)=>{const c=el.querySelector(`input[name="${uid}-${j}"]:checked`);return c?c.value==='1':null;});
+    const r=q.i.map(()=>null);el.querySelectorAll('.mrow').forEach(m=>{const v=m.querySelector('select').value;r[+m.dataset.j]=v===''?null:+v;});return r;
+  };
+  const complete=r=>(q.t==='single'||q.t==='multi')?r.length>0:r.every(v=>v!==null);
+  el.addEventListener('change',()=>{if(o.onChange){const r=get();o.onChange(r,complete(r));}});
+  return {get,complete:()=>complete(get()),
+    toggle(j){const inp=el.querySelectorAll('.opts input')[j];if(!inp||inp.disabled)return;inp.checked=q.t==='multi'?!inp.checked:true;el.dispatchEvent(new Event('change'));},
+    reveal(r){
+      el.querySelectorAll('input,select').forEach(x=>x.disabled=true);
+      if(q.t==='single'||q.t==='multi')el.querySelectorAll('.opt').forEach(l=>{const k=+l.dataset.k;if(q.a.includes(k))l.classList.add('right');else if(r.includes(k))l.classList.add('wrong');});
+      else if(q.t==='yn')el.querySelectorAll('tbody tr').forEach(tr=>{const j=+tr.dataset.j,ok=r[j]===q.a[j];tr.classList.add(ok?'right':'wrong');tr.querySelector('.ans').textContent=(ok?'✓ ':'✗ ')+'Answer: '+(q.a[j]?'Yes':'No');});
+      else el.querySelectorAll('.mrow').forEach(m=>{const j=+m.dataset.j,ok=r[j]===q.a[j];m.classList.add(ok?'right':'wrong');m.querySelector('.ans').textContent=ok?' ✓':' → '+q.cat[q.a[j]];});
+    }};
+}
+function grade(q,r){
+  if(q.t==='single')return r.length===1&&r[0]===q.a[0]?1:0;
+  if(q.t==='multi'){const hit=r.filter(k=>q.a.includes(k)).length,bad=r.length-hit;return hit===q.a.length&&!bad?1:Math.max(0,(hit-bad)/q.a.length);}
+  const n=q.t==='yn'?q.s.length:q.i.length;let k=0;for(let j=0;j<n;j++)if(r[j]===q.a[j])k++;return k/n;
+}
+const verdict=c=>c>=.999?['ok','Correct!']:c>0?['part','Partly right']:['bad','Not quite'];
+function keyIdea(o){const ob=O[o];return `<div class="keyidea"><b class="t">Key idea · ${ob.name}</b>${ob.card}${ob.analogy?`<div class="muted small" style="margin-top:4px">Think of it as: ${ob.analogy}</div>`:''}<div class="small" style="margin-top:6px">Review on Microsoft Learn: <a href="${learnPath(o)}" target="_blank" rel="noopener">${D[ob.d].short} learning path</a> · <a href="${learnSearch(o)}" target="_blank" rel="noopener">search this topic</a></div></div>`;}
+/* ================= top bar ================= */
+function renderTop(view){
+  const tabs=[['hq','HQ'],['map','Skill map'],['sim','Exam simulator'],['profile','Profile'],['brief','Exam briefing']];
+  $('#tabs').innerHTML=tabs.map(([k,l])=>`<a href="#${k}" class="${view===k||(k==='sim'&&view==='sim-result')?'act':''}">${l}</a>`).join('');
+  const L=lvl();$('#pXP').textContent=`Lv ${L.L} · ${S.xp} XP`;
+  const st=streak();$('#pStreak').textContent=`🔥 ${st} day${st===1?'':'s'}`;
+}
+/* ================= HQ ================= */
+function ring(v,max,size=86){const r=size/2-8,c=2*Math.PI*r,p=Math.min(1,v/max);return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--panel-2)" stroke-width="9"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${p>=1?'var(--ok)':'var(--accent)'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="800">${v}/${max}</text></svg>`;}
+function viewHQ(){
+  const L=lvl(),r=readiness(),checks=readyChecks(),ready=checks.every(c=>c.ok),td=S.days[today()]||0;
+  const open=Object.keys(S.qs).filter(id=>S.qs[id].open&&Q[id]).length;
+  const weakest=A.domains.slice().sort((a,b)=>r[a.id]-r[b.id])[0];
+  const weakObj=A.objectives.filter(o=>objStat(o.id).n>0).sort((a,b)=>objStat(a.id).p-objStat(b.id).p)[0];
+  main.innerHTML=`
+  <div class="hero">
+    <div class="card">
+      <div class="lvl"><div class="lvbadge">${L.L}</div><div style="flex:1"><div class="muted small">Level ${L.L}</div><h1 style="margin:0">${L.title}</h1>
+      <div class="xpbar" style="margin-top:8px"><span style="width:${L.cur/L.span*100}%"></span></div><div class="muted small" style="margin-top:4px">${L.cur} / ${L.span} XP to level ${L.L+1}</div></div></div>
+      <div class="row" style="margin-top:16px;align-items:center">${ring(td,S.goal)}<div style="flex:1"><b>Today’s goal</b><div class="muted small">${td>=S.goal?'Goal met. Anything extra is a bonus.':`Answer ${S.goal-td} more question${S.goal-td===1?'':'s'} to hit today’s goal.`} Answering 10+ a day keeps your 🔥 streak going.</div></div></div>
+      <div class="row" style="margin-top:14px"><button class="btn pri big" id="bMission">▶ Daily mission · 10 questions</button></div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><b>Exam readiness</b><span class="muted small">predicted score</span></div>
+      <div class="bignum" style="margin-top:6px">${r.score}<span class="muted" style="font-size:18px">/1000</span></div>
+      <div class="gauge"><span style="width:${r.score/10}%;background:${r.score>=800?'var(--ok)':r.score>=700?'var(--warn)':'var(--accent)'}"></span><i class="l" style="left:70%"><b>700 pass</b></i><i class="r" style="left:80%"><b>800 target</b></i></div>
+      ${A.domains.map(d=>`<div class="row small" style="justify-content:space-between;margin-top:6px"><span><span class="chip d${d.id}">${d.short}</span></span><b>${Math.round(r[d.id]*100)}%</b></div><div class="bar ${r[d.id]>=.75?'ok':r[d.id]>=.6?'mid':'bad'}" style="margin-top:4px"><span style="width:${r[d.id]*100}%"></span></div>`).join('')}
+      <div style="margin-top:12px">${checks.map(c=>`<div class="check ${c.ok?'ok':''}"><i></i><span>${c.t}</span></div>`).join('')}</div>
+      ${ready?'<div class="fb ok" style="margin-top:8px"><b>You’re exam-ready.</b> Book the exam, then keep a daily mission going until exam day.</div>':''}
+    </div>
+  </div>
+  <div class="card"><b>Next best move:</b> ${S.ta===0?`Start with a daily mission to see where you stand. The game finds your weak spots and works on them.`:`your weakest area is <b>${weakest.name}</b> (${Math.round(r[weakest.id]*100)}%). Study it on <a href="${weakest.path}" target="_blank" rel="noopener">Microsoft Learn</a>, then drill it here${weakObj?`. Your weakest objective so far: <a href="#map" data-drill="${weakObj.id}">${weakObj.name}</a>`:''}.`}</div>
+  <div class="modes">
+    <a class="card mode" id="mMiss"><span class="ic">🎯</span><b>Mistakes</b><p>Replay every question you got wrong until you get it right.</p><span class="meta">${open} waiting</span></a>
+    <a class="card mode" href="#map"><span class="ic">🗺️</span><b>Topic drill</b><p>Pick any exam objective or skill area and drill only that.</p><span class="meta">${A.objectives.length} objectives</span></a>
+    <a class="card mode" id="mLight"><span class="ic">⚡</span><b>Lightning round</b><p>90 seconds, single-choice questions, as many as you can. Builds speed.</p><span class="meta">Best: ${S.lightBest} correct</span></a>
+    <a class="card mode" href="#bosses"><span class="ic">🐉</span><b>Boss battles</b><p>15 questions from one skill area, 3 lives. Beat all three bosses.</p><span class="meta">${Object.keys(S.bosses).length}/3 defeated</span></a>
+    <a class="card mode" href="#sim"><span class="ic">📝</span><b>Exam simulator</b><p>45 questions in 45 minutes, weighted like the real exam. Graded at the end.</p><span class="meta">Best: ${bestSim()||'—'}/1000</span></a>
+    <a class="card mode" href="#profile"><span class="ic">🏅</span><b>Badges</b><p>Achievements, stats and your exam simulator history.</p><span class="meta">${Object.keys(S.badges).length}/${BADGES.length} unlocked</span></a>
+  </div>`;
+  $('#bMission').onclick=()=>startPlay('mission',pickMission(10));
+  $('#mMiss').onclick=startMistakes;
+  $('#mLight').onclick=()=>{P={mode:'light',started:false};go('#play');};
+  main.querySelectorAll('[data-drill]').forEach(a=>a.onclick=e=>{e.preventDefault();startPlay('drill',pickFrom([a.dataset.drill]),{label:O[a.dataset.drill].name,objs:[a.dataset.drill]});});
+}
+/* ================= skill map ================= */
+function pips(lv){return `<span class="pips" style="--c:${LVC[lv]}">${[1,2,3,4].map(i=>`<span class="${lv>=i?'on':''}"></span>`).join('')}</span>`;}
+function viewMap(){
+  const r=readiness();
+  main.innerHTML=`<h1>Skill map</h1><p class="muted">Every objective in the official AZ-900 outline (as of 20 July 2026). Levels go New → Learning → Familiar → Proficient → Mastered. Mastered needs 85%+ over at least 5 answers spread across 2 or more days, so it measures whether knowledge sticks, not just a lucky streak.</p>
+  <div class="row small">${LV.map((l,i)=>`<span class="lvchip" style="--c:${LVC[i]}">${l}</span>`).join('')}</div>
+  ${A.domains.map(d=>`<div class="dom card"><div class="domh"><span class="chip d${d.id}">${d.weight[0]}–${d.weight[1]}%</span><h2 style="margin:0;flex:1">${d.name}</h2><b>${Math.round(r[d.id]*100)}%</b><button class="btn sm pri" data-dd="${d.id}">Drill this area</button><a class="btn sm" href="${d.path}" target="_blank" rel="noopener">Learn ↗</a></div>
+    ${A.groups.filter(g=>g.d===d.id).map(g=>`<div class="grp row" style="justify-content:space-between"><span>${g.name}</span><button class="btn sm ghost" data-dg="${g.id}">Drill group</button></div>${A.objectives.filter(o=>o.g===g.id).map(o=>{const s=objStat(o.id);return `<div class="obj"><div><div class="nm">${o.name}</div><div class="muted small">${o.qs.length} questions · ${s.n?`${s.n} recent answer${s.n===1?'':'s'}, ${Math.round(s.acc*100)}% accurate`:'not attempted yet'}</div></div><span class="lvchip" style="--c:${LVC[s.lv]}">${LV[s.lv]}</span><span class="acc">${pips(s.lv)}</span><span class="row"><button class="btn sm" data-do="${o.id}">Drill</button><a class="btn sm ghost" href="${learnSearch(o.id)}" target="_blank" rel="noopener" title="Search Microsoft Learn">↗</a></span></div>`;}).join('')}`).join('')}
+  </div>`).join('')}`;
+  main.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>startPlay('drill',pickFrom([b.dataset.do]),{label:O[b.dataset.do].name,objs:[b.dataset.do]}));
+  main.querySelectorAll('[data-dg]').forEach(b=>b.onclick=()=>{const ids=A.objectives.filter(o=>o.g===b.dataset.dg).map(o=>o.id);startPlay('drill',pickFrom(ids),{label:G[b.dataset.dg].name,objs:ids});});
+  main.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>{const ids=domObjs(b.dataset.dd).map(o=>o.id);startPlay('drill',pickFrom(ids),{label:D[b.dataset.dd].name,objs:ids});});
+}
+/* ================= play sessions ================= */
+let P=null,timer=null;
+const MODES={mission:'Daily mission',drill:'Topic drill',miss:'Mistakes',boss:'Boss battle',light:'Lightning round'};
+function startPlay(mode,qs,extra={}){
+  if(!qs.length){toast('No questions available for that selection.');return;}
+  P=Object.assign({mode,qs,i:0,res:[],xp:0,hearts:mode==='boss'?3:null,answered:false},extra);go('#play');
+}
+function startMistakes(){
+  const ids=Object.keys(S.qs).filter(id=>S.qs[id].open&&Q[id]).sort((a,b)=>S.qs[a].last-S.qs[b].last);
+  if(!ids.length){toast('No mistakes waiting. Nice.');return;}
+  startPlay('miss',ids.slice(0,10).map(id=>Q[id]));
+}
+let ctl=null;
+function renderPlay(){
+  if(!P)return viewHQ();
+  if(P.mode==='light')return renderLight();
+  if(P.done)return renderSummary();
+  const q=P.qs[P.i];P.answered=false;
+  main.innerHTML=`<div class="pbar"><b>${MODES[P.mode]}${P.label?': '+P.label:''}</b><span class="muted">${P.i+1} / ${P.qs.length}</span><span class="grow"></span>${P.hearts!==null?`<span class="hearts">${'♥'.repeat(P.hearts)}<span style="opacity:.25">${'♥'.repeat(3-P.hearts)}</span></span>`:''}<span class="pill fire" title="Combo">🔥 ${S.combo}</span><span class="pill gold">+${P.xp} XP</span><button class="btn sm ghost" id="quit">Quit</button></div>
+  <div class="prog"><span style="width:${P.i/P.qs.length*100}%"></span></div>
+  <div class="qcard" id="qc"><div id="qw"></div><div class="actions"><span class="kbd">Keys: 1–${q.ch?q.ch.length:'n'} to pick, Enter to submit</span><button class="btn pri" id="sub" disabled>Submit</button></div></div><div id="fb"></div>`;
+  ctl=mountQ($('#qw'),q,{onChange:(r,c)=>{$('#sub').disabled=!c;}});
+  $('#sub').onclick=submitAnswer;
+  $('#quit').onclick=()=>{if(!P.res.length||confirm('Quit this round? Answers so far are already saved.')){P=null;go('#hq');}};
+}
+function submitAnswer(){
+  if(!P||P.answered||!ctl.complete())return;
+  const q=P.qs[P.i],resp=ctl.get(),credit=grade(q,resp),before=objStat(q.o).lv;
+  const r=record(q,credit,P.mode);const after=objStat(q.o).lv;
+  P.answered=true;ctl.reveal(resp);P.res.push({q,credit,resp});P.xp+=r.xp;
+  if(P.hearts!==null&&!r.ok)P.hearts--;
+  const [cls,txt]=verdict(credit),last=P.i>=P.qs.length-1||P.hearts===0;
+  $('#qc').classList.add('is-'+cls);
+  $('#qc .actions').remove();
+  $('#fb').innerHTML=`<div class="fb ${cls}"><div class="row"><span class="vd">${txt}</span><span class="pill gold">+${r.xp} XP</span>${r.ok&&S.combo>=3?`<span class="pill fire">🔥 ${S.combo} combo</span>`:''}${credit>0&&credit<1?`<span class="muted small">${Math.round(credit*100)}% credit</span>`:''}<span class="grow"></span>${after>before?`<span class="lvup">▲ ${O[q.o].name}: ${LV[after]}</span>`:after<before?`<span class="lvdn">▼ ${O[q.o].name}: ${LV[after]}</span>`:''}</div>
+    <div class="why">${q.x}</div>${keyIdea(q.o)}
+    <div class="actions"><span class="kbd">Enter for next</span><button class="btn pri" id="nxt">${last?(P.hearts===0?'Boss wins. See results':'See results'):'Next question →'}</button></div></div>`;
+  $('#nxt').onclick=nextQ;$('#nxt').focus({preventScroll:true});
+  $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+  renderTop('play');
+}
+function nextQ(){if(!P||!P.answered)return;if(P.i>=P.qs.length-1||P.hearts===0){finishRound();return;}P.i++;renderPlay();window.scrollTo(0,0);}
+function finishRound(){
+  P.done=true;
+  const tot=P.res.reduce((s,r)=>s+r.credit,0),n=P.res.length;
+  if(P.mode==='mission'){S.missions++;if(n===10&&P.res.every(r=>r.credit>=.999))S.perfect++;}
+  if(P.mode==='boss'){P.won=P.hearts>0&&P.res.length===P.qs.length;if(P.won&&!S.bosses[P.dom])S.bosses[P.dom]=Date.now();}
+  P.score=n?tot/n:0;save();checkBadges();renderSummary();window.scrollTo(0,0);
+}
+function renderSummary(){
+  const n=P.res.length,right=P.res.filter(r=>r.credit>=.999).length,pct=Math.round(P.score*100);
+  const touched=[...new Set(P.res.map(r=>r.q.o))];
+  const misses=P.res.filter(r=>r.credit<.999);
+  const head=P.mode==='boss'?(P.won?`🏆 Victory over ${D[P.dom].boss}!`:`💀 ${D[P.dom].boss} won this time`):`${MODES[P.mode]} complete`;
+  main.innerHTML=`<div class="card"><div class="sumhead"><div class="bignum">${right}/${n}</div><div style="flex:1"><h1 style="margin:0">${head}</h1><div class="muted">${pct}% with partial credit · +${P.xp} XP earned${P.mode==='boss'&&!P.won?' · Study the misses below, then challenge it again.':''}</div></div></div>
+    <div class="row" style="margin-top:14px"><button class="btn pri" id="again">${P.mode==='boss'?'Fight again':'Play again'}</button>${misses.length?'<button class="btn" id="mist">Replay mistakes</button>':''}<a class="btn ghost" href="#hq">Back to HQ</a></div></div>
+  <h2>Objectives you touched</h2><div class="card">${touched.map(id=>{const s=objStat(id);return `<div class="obj" style="grid-template-columns:1fr auto auto"><div class="nm">${O[id].name}</div><span class="lvchip" style="--c:${LVC[s.lv]}">${LV[s.lv]}</span>${pips(s.lv)}</div>`;}).join('')}</div>
+  ${misses.length?`<h2>Review your misses</h2>${misses.map((m,k)=>`<details class="rvd"><summary>${O[m.q.o].name}: ${m.q.q.replace(/<[^>]+>/g,'').slice(0,90)}…</summary><div class="rv" id="rv${k}"></div><div class="why">${m.q.x}</div>${keyIdea(m.q.o)}</details>`).join('')}`:'<p class="muted">No misses. Excellent.</p>'}`;
+  misses.forEach((m,k)=>{const c=mountQ($('#rv'+k),m.q,{resp:m.resp,order:m.q.ch?m.q.ch.map((_,i)=>i):null});c.reveal(m.resp);});
+  $('#again').onclick=()=>{const p=P;if(p.mode==='mission')startPlay('mission',pickMission(10));else if(p.mode==='drill')startPlay('drill',pickFrom(p.objs),{label:p.label,objs:p.objs});else if(p.mode==='miss')startMistakes();else if(p.mode==='boss')startBoss(p.dom);};
+  if($('#mist'))$('#mist').onclick=()=>startPlay('miss',misses.map(m=>m.q));
+}
+/* lightning */
+function renderLight(){
+  if(!P.started){
+    main.innerHTML=`<div class="card" style="max-width:620px;margin:20px auto;text-align:center"><div style="font-size:42px">⚡</div><h1>Lightning round</h1><p>90 seconds. Single-choice questions from across the whole exam. Click an answer and the next question appears straight away. Each correct answer in a row adds to a multiplier. Explanations for your misses come at the end.</p><p class="muted">Your best: ${S.lightBest} correct</p><button class="btn pri big" id="go">Start</button> <a class="btn ghost" href="#hq">Back</a></div>`;
+    $('#go').onclick=()=>{Object.assign(P,{started:true,end:Date.now()+90e3,pool:shuffle(A.questions.filter(q=>q.t==='single')),k:0,res:[],xp:0,run:0,mult:1});lightQ();clearInterval(timer);timer=setInterval(lightTick,250);};
+    return;
+  }
+  if(P.done)return lightSummary();
+  lightQ();
+}
+function lightTick(){const left=(P.end-Date.now())/1000,t=$('#lt');if(t){t.textContent=fmtT(left);t.classList.toggle('low',left<15);}if(left<=0){clearInterval(timer);P.done=true;finishLight();}}
+function lightQ(){
+  const q=P.pool[P.k%P.pool.length],ord=shuffle(q.ch.map((_,k)=>k));P.cur={q,ord};
+  main.innerHTML=`<div class="pbar"><b>⚡ Lightning</b><span class="timer" id="lt">${fmtT((P.end-Date.now())/1000)}</span><span class="grow"></span><span class="pill">${P.res.filter(r=>r.ok).length} correct</span><span class="pill fire">×${P.mult}</span><span class="pill gold">+${P.xp} XP</span></div>
+  <div class="qcard" id="lq"><div class="qmeta"><span class="chip d${O[q.o].d}">${D[O[q.o].d].short}</span><span class="muted">${O[q.o].name}</span></div><div class="qt">${q.q}</div><div class="lgrid">${ord.map((k,j)=>`<button class="lbtn" data-k="${k}"><b>${j+1}</b> · ${q.ch[k]}</button>`).join('')}</div></div>`;
+  main.querySelectorAll('.lbtn').forEach(b=>b.onclick=()=>lightAnswer(+b.dataset.k));
+}
+function lightAnswer(k){
+  if(!P||P.done)return;
+  const q=P.cur.q,ok=q.a[0]===k;
+  const r=record(q,ok?1:0,'light');P.xp+=r.xp;
+  if(ok){P.run++;P.mult=1+Math.floor(P.run/3);const bonus=10*(P.mult-1);if(bonus){addXP(bonus);P.xp+=bonus;save();}}else{P.run=0;P.mult=1;}
+  P.res.push({q,ok,k});P.k++;
+  const card=$('#lq');card.classList.add(ok?'flash-ok':'flash-bad');
+  setTimeout(()=>{if(P&&!P.done)lightQ();},ok?180:450);
+}
+function finishLight(){const c=P.res.filter(r=>r.ok).length;if(c>S.lightBest){S.lightBest=c;toast('⚡ New lightning record: '+c);}save();checkBadges();renderTop('play');lightSummary();}
+function lightSummary(){
+  const c=P.res.filter(r=>r.ok).length,miss=P.res.filter(r=>!r.ok);
+  main.innerHTML=`<div class="card"><div class="sumhead"><div class="bignum">${c}</div><div style="flex:1"><h1 style="margin:0">Time! ${c} correct of ${P.res.length}</h1><div class="muted">+${P.xp} XP · best ${S.lightBest}</div></div></div><div class="row" style="margin-top:14px"><button class="btn pri" id="again">Go again</button><a class="btn ghost" href="#hq">Back to HQ</a></div></div>
+  ${miss.length?`<h2>Your misses</h2>${miss.map(m=>`<details class="rvd"><summary>${m.q.q.replace(/<[^>]+>/g,'').slice(0,100)}</summary><p>You picked <b class="muted">${m.q.ch[m.k]}</b>. Correct answer: <b>${m.q.ch[m.q.a[0]]}</b></p><div class="why">${m.q.x}</div>${keyIdea(m.q.o)}</details>`).join('')}`:''}`;
+  $('#again').onclick=()=>{P={mode:'light',started:false};renderLight();};
+}
+/* bosses */
+function startBoss(d){
+  const os=shuffle(domObjs(d).filter(o=>o.qs.length)),used=new Set(),qs=[];let i=0;
+  while(qs.length<15&&i<500){const o=os[i++%os.length];const c=o.qs.filter(q=>!used.has(q.id));if(c.length){const q=pick(c);used.add(q.id);qs.push(q);}}
+  startPlay('boss',qs,{dom:d,label:D[d].boss});
+}
+function viewBosses(){
+  main.innerHTML=`<h1>Boss battles</h1><p class="muted">Each boss guards one skill area. You get 15 questions and 3 lives, and every wrong answer costs a life. Lose all three and the boss wins. Beating all three bosses is a strong sign you’re close to ready.</p>
+  <div class="grid3">${A.domains.map(d=>`<div class="card" style="text-align:center"><div style="font-size:44px">${d.icon}</div><h3>${d.boss}</h3><p class="muted small">${d.name} · ${d.weight[0]}–${d.weight[1]}%</p><p>${S.bosses[d.id]?'<span class="pill gold">🏆 Defeated</span>':'<span class="pill">Undefeated</span>'}</p><button class="btn pri" data-b="${d.id}">${S.bosses[d.id]?'Rematch':'Challenge'}</button></div>`).join('')}</div>`;
+  main.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>startBoss(b.dataset.b));
+}
+/* ================= exam simulator ================= */
+const SIM={n:45,min:45,per:{A:13,B:17,C:15}};
+function viewSim(){
+  if(S.simRun)return renderSim();
+  const h=S.sims.slice().reverse();
+  main.innerHTML=`<h1>Exam simulator</h1><div class="card"><ul class="brief">
+  <li><b>${SIM.n} questions in ${SIM.min} minutes</b>, weighted like the real exam: ${A.domains.map(d=>`${d.short} ${SIM.per[d.id]}`).join(', ')}.</li>
+  <li>Mixed question types, as on the real exam: single choice, “select two”, Yes/No statement sets and matching.</li>
+  <li><b>No feedback until you submit</b>, like the real thing. Flag questions to revisit them.</li>
+  <li>Scored out of 1000, with partial credit on multi-part items. 700 passes, and you should aim for 800+ before booking. The timer pauses if you leave and starts again when you return.</li></ul>
+  <button class="btn pri big" id="st">Start the simulator</button></div>
+  ${h.length?`<h2>History</h2><div class="card">${h.map(s=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><b>${s.score}/1000 ${s.score>=700?'✓':'✗'}</b><span class="small muted">${A.domains.map(d=>`${d.short} ${Math.round(s.dom[d.id]*100)}%`).join(' · ')}</span><span class="small muted">${new Date(s.at).toLocaleString()}</span></div>`).join('')}</div>${S.simLast?'<p><a class="btn" href="#sim-result">Review last attempt</a></p>':''}`:''}`;
+  $('#st').onclick=startSim;
+}
+function startSim(){
+  const qs=[];
+  A.domains.forEach(d=>{const os=shuffle(domObjs(d.id).filter(o=>o.qs.length)),used=new Set();let i=0,k=0;
+    while(k<SIM.per[d.id]&&i<1000){const o=os[i++%os.length],c=o.qs.filter(q=>!used.has(q.id));if(c.length){const q=pick(c);used.add(q.id);qs.push(q);k++;}}});
+  const order=shuffle(qs).map(q=>q.id),opt={};order.forEach(id=>{const q=Q[id];opt[id]=shuffle((q.ch||q.s||q.i).map((_,k)=>k));});
+  S.simRun={order,opt,ans:{},flag:{},cur:0,remain:SIM.min*60};save();renderSim();
+}
+function renderSim(){
+  const R=S.simRun,n=R.order.length,q=Q[R.order[R.cur]];
+  main.innerHTML=`<div class="pbar simbar"><b>Question ${R.cur+1} of ${n}</b><span class="grow"></span><span class="timer" id="tm">${fmtT(R.remain)}</span><button class="btn sm flag ${R.flag[q.id]?'on':''}" id="fl">⚑ ${R.flag[q.id]?'Flagged':'Flag'}</button><button class="btn sm" id="ov">Overview</button></div>
+  <div class="qcard"><div id="qw"></div></div>
+  <div class="actions"><button class="btn" id="pv" ${R.cur?'':'disabled'}>← Previous</button><div class="row"><button class="btn ghost" id="ps">Pause & leave</button>${R.cur<n-1?'<button class="btn pri" id="nx">Next →</button>':'<button class="btn pri" id="rs">Review & submit</button>'}</div></div>
+  <div id="ovp" class="card" style="margin-top:14px" hidden><b>Overview</b><div class="egrid">${R.order.map((id,i)=>`<button data-i="${i}" class="${R.ans[id]&&isAnswered(Q[id],R.ans[id])?'an':''} ${R.flag[id]?'fl':''} ${i===R.cur?'cur':''}">${i+1}</button>`).join('')}</div><button class="btn pri" id="sb">Submit exam</button></div>`;
+  ctl=mountQ($('#qw'),q,{order:R.opt[q.id],resp:R.ans[q.id],onChange:r=>{R.ans[q.id]=r;save();}});
+  const goQ=i=>{R.cur=i;save();renderSim();window.scrollTo(0,0);};
+  $('#pv').onclick=()=>goQ(R.cur-1);if($('#nx'))$('#nx').onclick=()=>goQ(R.cur+1);
+  $('#fl').onclick=()=>{R.flag[q.id]=!R.flag[q.id];save();renderSim();};
+  $('#ov').onclick=()=>{$('#ovp').hidden=!$('#ovp').hidden;};
+  if($('#rs'))$('#rs').onclick=()=>{$('#ovp').hidden=false;$('#ovp').scrollIntoView({behavior:'smooth'});};
+  $('#ps').onclick=()=>go('#hq');
+  main.querySelectorAll('.egrid button').forEach(b=>b.onclick=()=>goQ(+b.dataset.i));
+  $('#sb').onclick=()=>{const un=R.order.filter(id=>!(R.ans[id]&&isAnswered(Q[id],R.ans[id]))).length;if(confirm(`Submit the exam?\n\n${un} unanswered · ${R.order.filter(id=>R.flag[id]).length} flagged`))submitSim();};
+  clearInterval(timer);let tick=0;
+  timer=setInterval(()=>{R.remain--;const t=$('#tm');if(t){t.textContent=fmtT(R.remain);t.classList.toggle('low',R.remain<300);}if(++tick%5===0)save();if(R.remain<=0){clearInterval(timer);alert('Time is up. Submitting your exam.');submitSim();}},1000);
+}
+function isAnswered(q,r){return (q.t==='single'||q.t==='multi')?r.length>0:r.some(v=>v!==null);}
+function submitSim(){
+  clearInterval(timer);const R=S.simRun;if(!R)return;
+  const dom={},dn={},per={};let tot=0;
+  R.order.forEach(id=>{const q=Q[id],r=R.ans[id]||(q.t==='single'||q.t==='multi'?[]:(q.s||q.i).map(()=>null)),c=grade(q,r);
+    tot+=c;const d=O[q.o].d;dom[d]=(dom[d]||0)+c;dn[d]=(dn[d]||0)+1;per[q.o]=per[q.o]||[0,0];per[q.o][0]+=c;per[q.o][1]++;record(q,c,'sim');R.ans[id]=r;});
+  A.domains.forEach(d=>dom[d.id]=dn[d.id]?dom[d.id]/dn[d.id]:0);
+  const score=Math.round(tot/R.order.length*1000),at=Date.now();
+  S.sims.push({at,score,dom});S.simLast={at,score,dom,per,ans:R.ans,order:R.order,used:SIM.min*60-R.remain};
+  S.simRun=null;save();checkBadges();go('#sim-result');
+}
+function viewSimResult(){
+  const L=S.simLast;if(!L)return viewSim();
+  const weak=Object.keys(L.per).filter(o=>L.per[o][0]/L.per[o][1]<.999).sort((a,b)=>L.per[a][0]/L.per[a][1]-L.per[b][0]/L.per[b][1]);
+  let onlyBad=true;
+  main.innerHTML=`<div class="card"><div class="sumhead"><div class="bignum">${L.score}</div><div style="flex:1"><h1 style="margin:0">${L.score>=800?'Exam-ready score':L.score>=700?'Pass, but a thin margin':'Below the pass line'}</h1><div class="muted">Time used ${fmtT(L.used)} · ${new Date(L.at).toLocaleString()}</div></div></div>
+  ${A.domains.map(d=>`<div class="row small" style="justify-content:space-between;margin-top:10px"><span>${d.name}</span><b>${Math.round(L.dom[d.id]*100)}%</b></div><div class="bar ${L.dom[d.id]>=.75?'ok':L.dom[d.id]>=.6?'mid':'bad'}" style="margin-top:4px"><span style="width:${L.dom[d.id]*100}%"></span></div>`).join('')}
+  <div class="row" style="margin-top:14px">${weak.length?'<button class="btn pri" id="dw">Drill the objectives you missed</button>':''}<a class="btn" href="#sim">Simulator home</a></div></div>
+  ${weak.length?`<h2>Objectives to work on</h2><div class="card">${weak.map(o=>`<div class="obj" style="grid-template-columns:1fr auto auto"><div class="nm">${O[o].name}</div><span class="muted small">${Math.round(L.per[o][0]*10)/10}/${L.per[o][1]}</span><a class="btn sm ghost" href="${learnSearch(o)}" target="_blank" rel="noopener">Learn ↗</a></div>`).join('')}</div>`:''}
+  <h2>Review</h2><label class="row small"><input type="checkbox" id="ob" checked> Show only questions that weren’t fully correct</label><div id="rvl"></div>`;
+  const draw=()=>{const el=$('#rvl');el.innerHTML='';L.order.forEach((id,i)=>{const q=Q[id];if(!q)return;const r=L.ans[id],c=grade(q,r);if(onlyBad&&c>=.999)return;const w=document.createElement('div');w.className='qcard is-'+verdict(c)[0];w.style.margin='12px 0';w.innerHTML=`<div class="muted small">Q${i+1} · ${Math.round(c*100)}% credit</div><div class="x"></div><div class="why">${q.x}</div>`;el.appendChild(w);const k=mountQ(w.querySelector('.x'),q,{resp:r,order:q.ch?q.ch.map((_,j)=>j):null});k.reveal(r);});};
+  $('#ob').onchange=e=>{onlyBad=e.target.checked;draw();};draw();
+  if($('#dw'))$('#dw').onclick=()=>startPlay('drill',pickFrom(weak,10),{label:'Simulator weak spots',objs:weak});
+}
+/* ================= profile ================= */
+function viewProfile(){
+  const L=lvl(),acc=S.ta?Math.round(S.tc/S.ta*100):0;const days=Object.keys(S.days).length;
+  main.innerHTML=`<h1>Profile</h1><div class="grid3"><div class="card"><div class="muted small">Level</div><div class="bignum">${L.L}</div><div>${L.title}</div></div><div class="card"><div class="muted small">Answers</div><div class="bignum">${S.ta}</div><div>${acc}% fully correct</div></div><div class="card"><div class="muted small">Best combo · streak</div><div class="bignum">${S.bestCombo}</div><div>${streak()}-day streak · ${days} study day${days===1?'':'s'}</div></div></div>
+  <h2>Badges (${Object.keys(S.badges).length}/${BADGES.length})</h2><div class="badges">${BADGES.map(([id,n,dsc])=>`<div class="badge ${S.badges[id]?'got':''}"><b>${S.badges[id]?'🏅 ':''}${n}</b><span>${dsc}</span></div>`).join('')}</div>
+  <h2>Settings</h2><div class="card"><div class="row"><label>Daily goal <select id="goal">${[10,15,25,40,60].map(g=>`<option ${S.goal===g?'selected':''}>${g}</option>`).join('')}</select> questions</label><span class="grow"></span><button class="btn sm" id="th">Toggle theme</button><button class="btn sm" id="ex">Back up progress</button><button class="btn sm" id="im">Restore backup</button><button class="btn sm" id="rs">Reset everything</button><input type="file" id="fi" accept="application/json" hidden></div><p class="muted small" style="margin-bottom:0">Progress is saved in this browser. Back it up now and then, especially before clearing browser data or switching browsers.</p></div>`;
+  $('#goal').onchange=e=>{S.goal=+e.target.value;save();};
+  $('#th').onclick=()=>{const dark=matchMedia('(prefers-color-scheme: dark)').matches,cur=S.theme||(dark?'dark':'light');S.theme=cur==='dark'?'light':'dark';save();applyTheme();};
+  $('#ex').onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='az900-progress-'+today()+'.json';a.click();toast('Backup downloaded');};
+  $('#im').onclick=()=>$('#fi').click();
+  $('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign(def(),JSON.parse(r.result));save();applyTheme();toast('Progress restored');route();}catch(err){alert('That file is not a valid backup.');}};r.readAsText(f);};
+  $('#rs').onclick=()=>{if(confirm('Erase all XP, badges, mastery and simulator history? This cannot be undone.')){S=def();save();applyTheme();go('#hq');}};
+}
+/* ================= briefing ================= */
+function viewBrief(){
+  main.innerHTML=`<h1>Exam briefing</h1><div class="grid2"><div class="card brief"><h3>The exam</h3><table class="t">
+  <tr><td>Time</td><td>45 minutes of exam time (about an hour in the seat)</td></tr>
+  <tr><td>Questions</td><td>Usually around 35–50</td></tr>
+  <tr><td>Pass mark</td><td>700 / 1000 (scaled)</td></tr>
+  <tr><td>Question types</td><td>Single choice, multiple choice, Yes/No statement sets, drag-and-drop matching, sentence completion</td></tr>
+  <tr><td>Open book?</td><td>No. Fundamentals exams don’t include Microsoft Learn access.</td></tr>
+  <tr><td>Expiry</td><td>Fundamentals certifications don’t expire</td></tr></table></div>
+  <div class="card brief"><h3>Skill areas (outline as of 20 July 2026)</h3>${A.domains.map(d=>`<p><span class="chip d${d.id}">${d.weight[0]}–${d.weight[1]}%</span> <b>${d.name}</b><br><a href="${d.path}" target="_blank" rel="noopener">Official learning path ↗</a></p>`).join('')}</div></div>
+  <h2>How to use this with Microsoft Learn</h2><div class="card brief"><ol>
+  <li><b>Learn on your Microsoft Learn profile</b> so your work account earns XP and module completions there.</li>
+  <li><b>Drill here right after each Learn module</b>: open the <a href="#map">Skill map</a> and drill the objectives you just covered.</li>
+  <li><b>Daily mission every day.</b> It targets your weakest objectives and brings back past mistakes after a delay, which is what makes knowledge stick.</li>
+  <li><b>Beat the three bosses</b>, then sit the <a href="#sim">exam simulator</a>. Aim for 800+ twice in a row.</li>
+  <li><b>When every readiness check on HQ is green, book the exam.</b></li></ol></div>
+  <h2>How you’re graded here</h2><div class="card brief"><ul>
+  <li><b>Partial credit</b> on “select two”, Yes/No sets and matching, as on the real exam. Only a fully correct answer counts as “correct” for combos and mastery.</li>
+  <li><b>Objective mastery</b> uses your last 10 answers on that objective. Mastered needs 85%+ over at least 5 answers on 2 or more different days.</li>
+  <li><b>Predicted score</b> combines each skill area’s mastery, weighted like the exam. Objectives you haven’t tried count as guesses (25%).</li>
+  <li><b>XP</b>: 10 per correct answer, plus a combo bonus from 3 in a row. Lightning multiplies XP for streaks.</li></ul></div>
+  <h2>Reading traps</h2><div class="card brief"><ul>
+  <li>“Minimise management” points to PaaS or SaaS. “Full control of the OS” points to IaaS.</li>
+  <li>“<i>Enforce</i> or <i>audit</i> a rule on resources” is Azure Policy. “<i>Who</i> can do what” is RBAC. “Stop accidental deletion” is a resource lock.</li>
+  <li>“Estimate the cost of new resources” is the pricing calculator. “Analyse or limit what you’ve spent” is Cost Management (budgets).</li>
+  <li>“Is Azure itself having an outage that affects me?” is Service Health. “How can I improve my setup?” is Advisor. “Collect and query telemetry” is Azure Monitor.</li></ul></div>`;
+}
+/* ================= router ================= */
+function route(){
+  clearInterval(timer);
+  const v=(location.hash.slice(1)||'hq').split('/')[0];
+  const views={hq:viewHQ,map:viewMap,play:renderPlay,bosses:viewBosses,sim:viewSim,'sim-result':viewSimResult,profile:viewProfile,brief:viewBrief};
+  if(v!=='play'&&P&&P.mode==='light'&&P.started&&!P.done)P=null;
+  (views[v]||viewHQ)();renderTop(v);window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey)return;
+  const v=(location.hash.slice(1)||'hq');
+  if(v==='play'&&P){
+    if(P.mode==='light'&&P.started&&!P.done&&/^[1-9]$/.test(e.key)){const b=main.querySelectorAll('.lbtn')[+e.key-1];if(b)b.click();return;}
+    if(P.mode==='light')return;
+    if(/^[1-9]$/.test(e.key)&&!P.answered&&ctl){ctl.toggle(+e.key-1);return;}
+    if(e.key==='Enter'){e.preventDefault();if(P.answered)nextQ();else submitAnswer();}
+  }else if(v==='sim'&&S.simRun&&/^[1-9]$/.test(e.key)&&ctl)ctl.toggle(+e.key-1);
+});
+route();
+})();
+</script>
+</body>
+</html>
