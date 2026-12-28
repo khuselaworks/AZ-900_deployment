@@ -19,3 +19,28 @@ stages:
           # Save the web folder as an artifact named "site"
           - publish: web
             artifact: site
+  
+  - stage: Deploy
+    dependsOn: Build
+    # Only main may deploy
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: DeploySite
+        environment: dev
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureCLI@2
+                  displayName: Upload site to $web
+                  inputs:
+                    azureSubscription: sc-studyapp-dev
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      az storage blob upload-batch \
+                        --account-name ststudyappdevza01 \
+                        --destination '$web' \
+                        --source "$(Pipeline.Workspace)/site" \
+                        --overwrite \
+                        --auth-mode login
