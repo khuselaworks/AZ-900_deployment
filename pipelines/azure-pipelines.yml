@@ -1,0 +1,21 @@
+# Run whenever main changes
+trigger:
+  branches:
+    include:
+      - main
+
+# A fresh Linux machine from Microsoft for each run
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: Build
+    jobs:
+      - job: Package
+        steps:
+          # Fail early if the home page is missing
+          - script: test -f web/index.html
+            displayName: Check the home page exists
+          # Save the web folder as an artifact named "site"
+          - publish: web
+            artifact: site
