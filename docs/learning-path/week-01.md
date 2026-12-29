@@ -4,7 +4,7 @@
 **Graduate:** Khusela Mtolo  
 **Week:** 14–18 December 2026  
 **Topic:** Git, Version Control and Azure Boards  
-**Project:** Study App  
+**Project:** CBG-GRAD-LP-001 
 
 ---
 
