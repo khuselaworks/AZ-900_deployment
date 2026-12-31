@@ -19,7 +19,7 @@ stages:
           # Save the web folder as an artifact named "site"
           - publish: web
             artifact: site
-
+  
   - stage: Deploy
     dependsOn: Build
     # Only main may deploy
@@ -34,7 +34,7 @@ stages:
                 - task: AzureCLI@2
                   displayName: Upload site to $web
                   inputs:
-                    azureSubscription: sc-studyapp-dev    # the service connection which is tied to the subscription
+                    azureSubscription: sc-studyapp-dev
                     scriptType: bash
                     scriptLocation: inlineScript
                     inlineScript: |
